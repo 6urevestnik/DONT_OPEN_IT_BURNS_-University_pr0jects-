@@ -50,6 +50,12 @@ int main(void)
 				printf("Величины отверстия не могут быть равны нулю\n");
 				printf("Повторите ввод\n\n");
 			}
+	
+			else if (p == s)
+			{
+				printf("Величины отверстия не могут быть равны, отверстие прямоугольное\n");
+				printf("Повторите ввод");
+			}
 
 			else if (a > 0 && b > 0 && c > 0 && p > 0 && s > 0)
 			{
@@ -58,19 +64,53 @@ int main(void)
 
 			if (a <= p && b <= s)
 			{
-				printf("Грань кирпича a-b пройдёт в отверстие\n");
+				printf("Грань кирпича a-b пройдёт в отверстие\n\n");
 			}
 			else if (b <= p && a <= s)
 			{
-				printf("Грань кирпича b-a пройдёт в отверстие\n");
+				printf("Грань кирпича b-a пройдёт в отверстие\n\n");
+			}
+			
+			else if (a <= p && c <= s)
+			{
+				printf("Грань кирпича a-c пройдёт в отверстие\n\n");
+			}
+			else if (c <= p && a <= s)
+			{
+				printf("Грань кирпича c-a пройдёт в отверстие\n\n");
 			}
 
+			else if (b <= p && c <= s)
+			{
+				printf("Грань кирпича b-c пройдёт в отверстие\n\n");
+			}
+			else if (c <= p && b <= s)
+			{
+				printf("Грань кирпича c-b пройдёт в отверстие\n\n");
+			}
+
+			/* else
+			{
+				printf("Кирпич с высотой - %d, шириной - %d и длинной %d - не пройдёт в отверстие шириной - %d и длинной - %d\n", a, b, c, s, p);
+			}
+			*/
 
 			printf("Повторить вычисления? Y/N\n");
 			scanf(" %c", &will_repeat);
+			printf("\n");
+
+			if (will_repeat == 'Y')
+			{
+				position = 0;
+			}
+			else if (will_repeat == 'N')
+			{
+				position = 1;
+			}
+
 
 		}
-		printf("\n\nHave a nice day!");
+		printf("\nHave a nice day!");
 	}
 
 	return 0;
